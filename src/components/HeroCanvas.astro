@@ -1,0 +1,91 @@
+---
+// Zero-CLS 3D Hero Stage: bold Indigo/Emerald static sculptural SVG fallback + deferred idle Three.js centerpiece
+---
+
+<div
+  aria-hidden="true"
+  class="pointer-events-none absolute inset-0 overflow-hidden select-none"
+>
+  <!-- Architectural Studio Grid -->
+  <div
+    class="arch-grid-bg absolute inset-0 opacity-45 [mask-image:radial-gradient(ellipse_78%_72%_at_70%_45%,#000_25%,transparent_100%)]"
+  ></div>
+
+  <!-- Luminous Electric Indigo / Violet ambient aura behind the 3D centerpiece -->
+  <div
+    class="absolute top-1/2 right-[-12%] h-[560px] w-[560px] -translate-y-1/2 rounded-full bg-[radial-gradient(circle,rgba(99,102,241,0.32)_0%,rgba(129,140,248,0.14)_38%,rgba(16,185,129,0.08)_62%,transparent_76%)] blur-3xl sm:right-[0%] lg:h-[680px] lg:w-[680px]"
+  ></div>
+
+  <!-- Crisp static sculptural SVG polyhedron (instant SSR paint & prefers-reduced-motion fallback) -->
+  <svg
+    id="hero-static-wireframe"
+    viewBox="0 0 600 600"
+    fill="none"
+    class="absolute top-1/2 right-[-20%] h-[420px] w-[420px] -translate-y-1/2 opacity-50 transition-opacity duration-700 sm:right-[-6%] sm:h-[520px] sm:w-[520px] lg:right-[3%] lg:h-[590px] lg:w-[590px] lg:opacity-75"
+  >
+    <defs>
+      <linearGradient id="polyFacetGrad" x1="150" y1="120" x2="450" y2="480" gradientUnits="userSpaceOnUse">
+        <stop offset="0%" stop-color="#6366F1" stop-opacity="0.22" />
+        <stop offset="55%" stop-color="#818CF8" stop-opacity="0.1" />
+        <stop offset="100%" stop-color="#10B981" stop-opacity="0.14" />
+      </linearGradient>
+    </defs>
+    <circle cx="300" cy="300" r="236" stroke="#27272A" stroke-width="1.2" stroke-dasharray="5 7" />
+    <ellipse cx="300" cy="300" rx="212" ry="96" transform="rotate(-24 300 300)" stroke="#10B981" stroke-opacity="0.45" stroke-width="1.3" />
+    <ellipse cx="300" cy="300" rx="198" ry="86" transform="rotate(34 300 300)" stroke="#818CF8" stroke-opacity="0.45" stroke-width="1.3" />
+    <polygon
+      points="300,82 488,191 488,409 300,518 112,409 112,191"
+      fill="url(#polyFacetGrad)"
+      stroke="#818CF8"
+      stroke-opacity="0.7"
+      stroke-width="1.6"
+    />
+    <polygon
+      points="300,144 435,300 300,456 165,300"
+      stroke="#6366F1"
+      stroke-opacity="0.85"
+      stroke-width="1.5"
+    />
+    <line x1="300" y1="82" x2="300" y2="518" stroke="#818CF8" stroke-opacity="0.35" stroke-width="1" />
+    <line x1="112" y1="191" x2="488" y2="409" stroke="#818CF8" stroke-opacity="0.35" stroke-width="1" />
+    <line x1="488" y1="191" x2="112" y2="409" stroke="#818CF8" stroke-opacity="0.35" stroke-width="1" />
+    <circle cx="300" cy="82" r="4" fill="#818CF8" />
+    <circle cx="488" cy="191" r="3.5" fill="#6366F1" />
+    <circle cx="488" cy="409" r="4" fill="#10B981" />
+    <circle cx="112" cy="409" r="3.5" fill="#818CF8" />
+    <circle cx="300" cy="144" r="3" fill="#10B981" />
+  </svg>
+
+  <!-- Interactive Three.js WebGL layer (deferred idle-loaded, unobstructed on the right stage) -->
+  <canvas
+    id="hero-webgl-canvas"
+    class="absolute inset-0 h-full w-full opacity-0 transition-opacity duration-700"
+  ></canvas>
+
+  <!-- Asymmetric left-only contrast shield for Hero typography (keeps right 3D sculpture completely bright on desktop) -->
+  <div
+    class="absolute inset-y-0 left-0 w-full bg-gradient-to-r from-[#09090B]/92 via-[#09090B]/78 to-[#09090B]/35 lg:w-[62%] lg:from-[#09090B]/92 lg:via-[#09090B]/55 lg:to-transparent"
+  ></div>
+  <div class="absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-[#09090B] to-transparent"></div>
+</div>
+
+<script>
+  const motionPaused = localStorage.getItem('ff-motion-paused') === 'true';
+  if (!motionPaused) {
+    const loadScene = () => {
+      import('../scripts/heroScene')
+        .then(({ initHeroScene }) => {
+          initHeroScene();
+        })
+        .catch(() => {
+          // Static Indigo SVG polyhedron remains displayed on WebGL failure
+        });
+    };
+
+    if ('requestIdleCallback' in window) {
+      window.requestIdleCallback(loadScene, { timeout: 900 });
+    } else {
+      setTimeout(loadScene, 140);
+    }
+  }
+</script>

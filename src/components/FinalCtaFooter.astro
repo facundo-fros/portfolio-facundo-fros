@@ -1,0 +1,186 @@
+---
+import { SITE_META } from '../data/projects';
+---
+
+<section
+  aria-labelledby="final-cta-heading"
+  class="border-t border-[#27272A]/80 bg-[#09090B] py-20 sm:py-24"
+>
+  <div data-reveal-group class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <div
+      data-reveal-item
+      class="relative overflow-hidden rounded-3xl border border-[#27272A] bg-[#111114]/85 px-6 py-12 text-center shadow-[inset_0_1px_0_rgba(255,255,255,0.06)] backdrop-blur-md sm:px-12 sm:py-16"
+    >
+      <!-- Subtle top Electric Indigo ambient glow -->
+      <div
+        aria-hidden="true"
+        class="pointer-events-none absolute -top-28 left-1/2 h-56 w-[460px] -translate-x-1/2 rounded-full bg-[radial-gradient(circle,rgba(99,102,241,0.22)_0%,transparent_70%)] blur-2xl"
+      ></div>
+
+      <div class="relative z-10 mx-auto max-w-2xl">
+        <h2
+          id="final-cta-heading"
+          class="text-2xl font-bold tracking-tight text-[#F8FAFC] sm:text-4xl"
+        >
+          Ready to ship faster or scale your delivery capacity?
+        </h2>
+
+        <p class="mt-4 text-base leading-relaxed text-[#A1A1AA] sm:text-lg">
+          Available for remote UI / Design Engineer roles (UK &amp; Spain) and B2B agency partnerships.
+        </p>
+
+        <div class="mt-8 flex flex-wrap items-center justify-center gap-3 sm:gap-4">
+          <a
+            href={SITE_META.calendlyUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex min-h-[46px] items-center justify-center rounded-xl bg-[#4F46E5] px-5 py-3 text-sm font-semibold text-white shadow-[0_0_28px_rgba(99,102,241,0.38)] transition-all hover:bg-[#4338CA] active:scale-[0.98]"
+          >
+            Book a 30-Min Intro Call ↗
+          </a>
+
+          <button
+            type="button"
+            id="copy-email-btn"
+            data-email={SITE_META.email}
+            class="inline-flex min-h-[46px] cursor-pointer items-center justify-center gap-2 rounded-xl border border-[#27272A] bg-[#09090B] px-5 py-3 text-sm font-medium text-[#F8FAFC] transition-all hover:border-[#818CF8]/60 hover:bg-[#18181D] active:scale-[0.98]"
+          >
+            <svg
+              id="copy-icon-default"
+              class="h-4 w-4 text-[#818CF8]"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.5"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <rect x="9" y="9" width="13" height="13" rx="2" />
+              <path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1" />
+            </svg>
+            <svg
+              id="copy-icon-success"
+              class="hidden h-4 w-4 text-[#10B981]"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <polyline points="20 6 9 17 4 12" />
+            </svg>
+            <span>Copy Email</span>
+          </button>
+
+          <a
+            href={SITE_META.linkedinUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex min-h-[46px] items-center justify-center rounded-xl px-4 py-2.5 text-sm font-medium text-[#A1A1AA] transition-colors hover:text-[#F8FAFC]"
+          >
+            LinkedIn ↗
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="border-t border-[#27272A]/80 bg-[#09090B] py-8">
+  <div class="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
+    <p class="font-mono text-xs text-[#A1A1AA]">
+      {SITE_META.footerText}
+    </p>
+    <div class="flex flex-wrap items-center gap-4">
+      <button
+        type="button"
+        id="motion-toggle-btn"
+        aria-pressed="false"
+        class="inline-flex min-h-[44px] cursor-pointer items-center rounded-lg border border-[#27272A] bg-[#111114] px-3 py-1.5 font-mono text-xs text-[#A1A1AA] transition-colors hover:border-[#818CF8]/60 hover:text-[#F8FAFC]"
+      >
+        Pause Motion
+      </button>
+      <a
+        href={`mailto:${SITE_META.email}`}
+        class="inline-flex min-h-[44px] items-center font-mono text-xs text-[#A1A1AA] transition-colors hover:text-[#818CF8]"
+      >
+        {SITE_META.email}
+      </a>
+    </div>
+  </div>
+</footer>
+
+<!-- Clipboard Toast Notification -->
+<div
+  id="email-toast"
+  role="status"
+  aria-live="polite"
+  class="pointer-events-none fixed bottom-20 left-1/2 z-50 flex -translate-x-1/2 translate-y-3 items-center gap-2.5 whitespace-nowrap rounded-xl border border-[#10B981]/40 bg-[#111114]/95 px-4 py-3 text-sm font-medium text-[#F8FAFC] opacity-0 shadow-[0_14px_35px_rgba(0,0,0,0.55)] backdrop-blur-md transition-all duration-300"
+>
+  <span class="inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#10B981]/15 text-[#10B981]">
+    <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <polyline points="20 6 9 17 4 12" />
+    </svg>
+  </span>
+  <span>Email copied to clipboard!</span>
+</div>
+
+<script>
+  const copyBtn = document.getElementById('copy-email-btn') as HTMLButtonElement | null;
+  const toast = document.getElementById('email-toast');
+  const iconDefault = document.getElementById('copy-icon-default');
+  const iconSuccess = document.getElementById('copy-icon-success');
+
+  let toastTimer: number | undefined;
+
+  const copyTextToClipboard = async (text: string): Promise<boolean> => {
+    try {
+      if (navigator.clipboard && window.isSecureContext) {
+        await navigator.clipboard.writeText(text);
+        return true;
+      }
+    } catch {
+      // Fallback below
+    }
+
+    const textarea = document.createElement('textarea');
+    textarea.value = text;
+    textarea.setAttribute('readonly', '');
+    textarea.style.position = 'fixed';
+    textarea.style.opacity = '0';
+    document.body.appendChild(textarea);
+    textarea.select();
+    let ok = false;
+    try {
+      ok = document.execCommand('copy');
+    } catch {
+      ok = false;
+    }
+    document.body.removeChild(textarea);
+    return ok;
+  };
+
+  if (copyBtn && toast) {
+    copyBtn.addEventListener('click', async () => {
+      const email = copyBtn.dataset.email || 'facundo.fros@outlook.com';
+      await copyTextToClipboard(email);
+
+      iconDefault?.classList.add('hidden');
+      iconSuccess?.classList.remove('hidden');
+
+      toast.classList.remove('opacity-0', 'translate-y-3');
+      toast.classList.add('opacity-100', 'translate-y-0');
+
+      if (toastTimer) window.clearTimeout(toastTimer);
+      toastTimer = window.setTimeout(() => {
+        toast.classList.add('opacity-0', 'translate-y-3');
+        toast.classList.remove('opacity-100', 'translate-y-0');
+        iconSuccess?.classList.add('hidden');
+        iconDefault?.classList.remove('hidden');
+      }, 2600);
+    });
+  }
+</script>

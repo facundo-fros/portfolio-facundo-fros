@@ -1,0 +1,108 @@
+---
+import { HERO_METRICS, SITE_META } from '../data/projects';
+---
+
+<section
+  id="hero-section"
+  class="relative flex w-full items-center overflow-hidden bg-[#09090B] py-10 sm:min-h-[calc(100dvh-4.5rem)] sm:py-20 lg:py-24"
+>
+  <!-- Subtle architectural grid & ambient indigo glow -->
+  <div aria-hidden="true" class="arch-grid-bg pointer-events-none absolute inset-0 opacity-30"></div>
+  <div
+    aria-hidden="true"
+    class="pointer-events-none absolute -top-24 left-1/2 h-[420px] w-[760px] -translate-x-1/2 rounded-full bg-[radial-gradient(ellipse_at_center,rgba(99,102,241,0.16)_0%,rgba(16,185,129,0.05)_45%,transparent_72%)] blur-2xl"
+  ></div>
+
+  <div class="relative z-10 mx-auto w-full max-w-5xl px-4 sm:px-6 lg:px-8">
+    <div class="max-w-4xl">
+      <!-- Eyebrow -->
+      <p
+        data-hero-reveal
+        class="mb-4 font-mono text-[11px] font-semibold tracking-wider text-[#818CF8] sm:text-xs"
+      >
+        UI &amp; DESIGN ENGINEER · CRO · B2B WEB APPS · 0-TO-1 PROTOTYPING
+      </p>
+
+      <!-- H1 -->
+      <h1
+        data-hero-reveal
+        class="text-[1.95rem] font-bold tracking-tight text-[#F8FAFC] leading-[1.09] sm:text-5xl lg:text-[3.35rem]"
+      >
+        I design, validate, and ship high-converting web apps, CRO systems, and 0-to-1 interactive prototypes—built for speed and conversion.
+      </h1>
+
+      <!-- Subheadline -->
+      <p
+        data-hero-reveal
+        class="mt-6 max-w-2xl text-base leading-relaxed text-[#A1A1AA] sm:text-lg"
+      >
+        Bridging visual UI design and production frontend engineering (Next.js, React, Astro, TypeScript, Tailwind CSS). I help startups, SaaS teams, and partner agencies turn product ideas and paid traffic into fast, measurable revenue engines.
+      </p>
+
+      <!-- CTA Group -->
+      <div data-hero-reveal class="mt-8 flex flex-wrap items-center gap-3 sm:gap-4">
+        <a
+          href={SITE_META.calendlyUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex min-h-[46px] items-center justify-center rounded-xl bg-[#4F46E5] px-5 py-3 text-sm font-semibold text-white shadow-[0_0_28px_rgba(99,102,241,0.38)] transition-all hover:bg-[#4338CA] active:scale-[0.98]"
+        >
+          Book a 30-Min Intro
+        </a>
+
+        <a
+          href="#work"
+          class="inline-flex min-h-[46px] items-center justify-center rounded-xl border border-[#27272A] bg-[#111114]/90 px-5 py-3 text-sm font-medium text-[#F8FAFC] shadow-[inset_0_1px_0_rgba(255,255,255,0.05)] backdrop-blur-sm transition-all hover:border-[#818CF8]/60 hover:bg-[#18181D] active:scale-[0.98]"
+        >
+          Explore Selected Work ↓
+        </a>
+
+        <a
+          href={SITE_META.linkedinUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex min-h-[46px] items-center justify-center rounded-xl px-3.5 py-2.5 text-sm font-medium text-[#A1A1AA] transition-colors hover:text-[#F8FAFC]"
+        >
+          LinkedIn ↗
+        </a>
+      </div>
+
+      <!-- 3-Column Metric Strip -->
+      <div
+        data-hero-reveal
+        class="mt-8 grid grid-cols-1 divide-y divide-[#27272A] rounded-2xl border border-[#27272A] bg-[#111114]/85 shadow-[inset_0_1px_0_rgba(255,255,255,0.05)] backdrop-blur-md sm:mt-12 sm:grid-cols-3 sm:divide-x sm:divide-y-0"
+      >
+        {
+          HERO_METRICS.map((metric) => (
+            <div class="flex min-w-0 items-center gap-3 px-4 py-2.5 sm:block sm:px-6 sm:py-5">
+              <div class="flex w-[6.25rem] shrink-0 items-center gap-1.5 sm:w-auto sm:gap-2">
+                <span
+                  class:list={[
+                    'font-mono text-lg font-semibold tracking-tight sm:text-[1.7rem]',
+                    metric.tone === 'emerald'
+                      ? 'text-[#10B981]'
+                      : metric.tone === 'sky'
+                        ? 'text-[#818CF8]'
+                        : 'text-[#F8FAFC]',
+                  ]}
+                >
+                  {metric.value}
+                </span>
+                {metric.tone === 'emerald' && (
+                  <span
+                    class="rounded-full border border-[#10B981]/30 bg-[#10B981]/10 px-1.5 py-0.5 font-mono text-[10px] font-medium uppercase tracking-wider text-[#10B981] sm:px-2"
+                  >
+                    CWV
+                  </span>
+                )}
+              </div>
+              <p class="min-w-0 text-xs leading-snug text-[#A1A1AA] sm:mt-1.5 sm:text-[13px]">
+                {metric.label}
+              </p>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </div>
+</section>

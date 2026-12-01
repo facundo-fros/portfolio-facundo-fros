@@ -1,0 +1,95 @@
+---
+import '../styles/global.css';
+import { SITE_META } from '../data/projects';
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const {
+  title = 'Facundo Froschauer — UI & Design Engineer | CRO, B2B Web Apps & 0-to-1 Prototyping',
+  description = 'UI & Design Engineer specializing in CRO Engineering, B2B Web Apps / SaaS, and 0-to-1 Rapid Prototyping. Available remote (UK & Spain) and as a white-label agency partner.',
+} = Astro.props;
+
+const baseOrigin = Astro.site ? Astro.site.origin : Astro.url.origin;
+const canonicalUrl = new URL(Astro.url.pathname, baseOrigin).toString();
+const ogImageUrl = new URL('/og-image.png', baseOrigin).toString();
+
+const personSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: SITE_META.name,
+  jobTitle: 'UI & Design Engineer',
+  description,
+  url: canonicalUrl,
+  email: `mailto:${SITE_META.email}`,
+  sameAs: [SITE_META.linkedinUrl],
+  address: {
+    '@type': 'PostalAddress',
+    addressLocality: 'Leeds',
+    addressCountry: 'GB',
+  },
+  areaServed: ['United Kingdom', 'Spain', 'Remote'],
+  knowsAbout: [
+    'UI Engineering',
+    'Design Engineering',
+    'CRO Engineering',
+    'B2B SaaS Web Applications',
+    '0-to-1 Rapid Prototyping',
+    'Next.js',
+    'Astro',
+    'TypeScript',
+    'Tailwind CSS',
+    'Three.js',
+  ],
+};
+---
+
+<!doctype html>
+<html lang="en" class="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#09090B" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="author" content={SITE_META.name} />
+    <meta name="robots" content="index, follow" />
+    <link rel="canonical" href={canonicalUrl} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+
+    <!-- OpenGraph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={SITE_META.name} />
+    <meta property="og:locale" content="en_GB" />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={ogImageUrl} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content="Facundo Froschauer — UI & Design Engineer specializing in CRO, B2B Web Apps & 0-to-1 Prototyping"
+    />
+
+    <!-- Twitter / X Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImageUrl} />
+
+    <!-- Structured Data -->
+    <script type="application/ld+json" set:html={JSON.stringify(personSchema)} />
+  </head>
+  <body class="min-h-screen bg-[#09090B] text-[#94A3B8] antialiased selection:bg-[#6366F1]/25 selection:text-[#F8FAFC]">
+    <a
+      href="#main-content"
+      class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-lg focus:bg-[#6366F1] focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-white"
+    >
+      Skip to content
+    </a>
+    <slot />
+  </body>
+</html>

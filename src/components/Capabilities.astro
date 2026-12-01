@@ -1,0 +1,77 @@
+---
+import { capabilities } from '../data/projects';
+---
+
+<section
+  id="capabilities"
+  aria-labelledby="capabilities-heading"
+  class="relative overflow-hidden bg-[#09090B] py-20 sm:py-24"
+>
+  <div
+    aria-hidden="true"
+    class="pointer-events-none absolute -top-24 left-1/2 h-64 w-[520px] -translate-x-1/2 rounded-full bg-[radial-gradient(circle,rgba(99,102,241,0.12)_0%,transparent_72%)] blur-3xl"
+  ></div>
+
+  <div data-reveal-group class="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <div data-reveal-item class="mb-10 max-w-2xl sm:mb-12">
+      <p class="font-mono text-xs font-medium uppercase tracking-widest text-[#818CF8]">
+        Core Capabilities
+      </p>
+      <h2
+        id="capabilities-heading"
+        class="mt-2.5 text-2xl font-bold tracking-tight text-[#F8FAFC] sm:text-4xl"
+      >
+        Design precision paired with production frontend delivery.
+      </h2>
+    </div>
+
+    <div class="grid grid-cols-1 gap-6 md:grid-cols-3">
+      {
+        capabilities.map((cap) => (
+          <div
+            data-spotlight-card
+            data-reveal-item
+            class="spotlight-card flex min-w-0 flex-col rounded-2xl p-6 sm:p-7"
+          >
+            <div class="relative z-10 flex items-center justify-between gap-3">
+              <div class="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[#27272A] bg-[#09090B] text-[#818CF8]">
+                {cap.icon === 'prototype' && (
+                  <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect x="3" y="4" width="18" height="16" rx="2" />
+                    <path d="M8 10l-2 2 2 2" />
+                    <path d="M16 10l2 2-2 2" />
+                    <path d="M13 9l-2 6" />
+                  </svg>
+                )}
+                {cap.icon === 'cro' && (
+                  <svg class="h-5 w-5 text-[#10B981]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M3 17l6-6 4 4 8-8" />
+                    <path d="M17 7h4v4" />
+                  </svg>
+                )}
+                {cap.icon === 'automation' && (
+                  <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect x="3" y="3" width="7" height="7" rx="1.5" />
+                    <rect x="14" y="3" width="7" height="7" rx="1.5" />
+                    <rect x="8.5" y="14" width="7" height="7" rx="1.5" />
+                    <path d="M6.5 10v2.5a1.5 1.5 0 001.5 1.5h8a1.5 1.5 0 001.5-1.5V10" />
+                  </svg>
+                )}
+              </div>
+
+              <span class="font-mono text-xs text-[#A1A1AA]/70">{cap.index}</span>
+            </div>
+
+            <h3 class="relative z-10 mt-5 font-mono text-sm font-semibold tracking-tight text-[#F8FAFC] sm:text-[15px]">
+              {cap.heading}
+            </h3>
+
+            <p class="relative z-10 mt-3 text-sm leading-relaxed text-[#A1A1AA] sm:text-[15px]">
+              {cap.description}
+            </p>
+          </div>
+        ))
+      }
+    </div>
+  </div>
+</section>

@@ -1,0 +1,29 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Navbar from '../components/Navbar.astro';
+import Hero from '../components/Hero.astro';
+import KineticMarquee from '../components/KineticMarquee.astro';
+import WorkGrid from '../components/WorkGrid.astro';
+import Capabilities from '../components/Capabilities.astro';
+import Collaboration from '../components/Collaboration.astro';
+import FinalCtaFooter from '../components/FinalCtaFooter.astro';
+---
+
+<Layout>
+  <div id="top" class="relative min-h-screen bg-[#09090B]">
+    <Navbar />
+    <main id="main-content">
+      <Hero />
+      <KineticMarquee />
+      <WorkGrid />
+      <Capabilities />
+      <Collaboration />
+      <FinalCtaFooter />
+    </main>
+  </div>
+</Layout>
+
+<script>
+  import { initMotionEngine } from '../scripts/motionEngine';
+  initMotionEngine();
+</script>

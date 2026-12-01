@@ -1,0 +1,164 @@
+---
+import type { PreviewVariant } from '../data/projects';
+
+interface Props {
+  variant: PreviewVariant;
+  slideIndex: number;
+  badge: string;
+  focusTitle: string;
+  focusSub: string;
+}
+
+const { variant, slideIndex, badge, focusTitle, focusSub } = Astro.props;
+const slideNumber = `0${slideIndex + 1}`;
+---
+
+<div
+  aria-hidden="true"
+  class="relative flex h-full w-full flex-col justify-between overflow-hidden bg-[#0B0B10] p-4 select-none sm:p-6"
+>
+  <!-- Blueprint dot-matrix background -->
+  <div
+    class="pointer-events-none absolute inset-0 opacity-45"
+    style="background-image: radial-gradient(rgba(129,140,248,0.22) 1px, transparent 1px); background-size: 18px 18px;"
+  ></div>
+
+  <!-- Subtle radial Indigo / Emerald ambient glow -->
+  <div
+    class="pointer-events-none absolute -top-20 right-10 h-56 w-72 rounded-full bg-[radial-gradient(circle,rgba(99,102,241,0.24)_0%,rgba(16,185,129,0.08)_50%,transparent_75%)] blur-2xl"
+  ></div>
+
+  <!-- Inner Stage Top Row -->
+  <div class="relative z-10 flex flex-wrap items-center justify-between gap-2">
+    <span
+      class="inline-flex items-center gap-2 rounded-md border border-[#818CF8]/35 bg-[#6366F1]/20 px-2.5 py-1 font-mono text-[10px] font-semibold tracking-wider text-[#C7D2FE]"
+    >
+      <span class="h-1.5 w-1.5 rounded-full bg-[#818CF8]"></span>
+      <span>{badge}</span>
+    </span>
+    <span class="hidden font-mono text-[10px] text-[#A1A1AA] sm:inline">
+      FRAME {slideNumber} // DROP SCREENSHOT IN /public/images/projects/
+    </span>
+  </div>
+
+  <!-- Center Architectural Visual Schematic -->
+  <div class="relative z-10 my-auto grid grid-cols-1 items-center gap-3 py-2 sm:grid-cols-12 sm:gap-6 sm:py-3">
+    <div class="space-y-1.5 sm:col-span-7 sm:space-y-2">
+      <div class="font-mono text-[10px] font-semibold uppercase tracking-widest text-[#818CF8]">
+        VIEW {slideNumber} · {variant.toUpperCase()}
+      </div>
+      <div class="text-sm font-bold tracking-tight text-[#F8FAFC] sm:text-xl">
+        {focusTitle}
+      </div>
+      <p class="max-w-md text-[11.5px] leading-snug text-[#A1A1AA] sm:text-sm sm:leading-relaxed">
+        {focusSub}
+      </p>
+
+      <!-- Progress bar accents representing the 4-frame sequence -->
+      <div class="flex items-center gap-1.5 pt-1">
+        {
+          [0, 1, 2, 3].map((idx) => (
+            <span
+              class:list={[
+                'h-1.5 rounded-full transition-all',
+                idx === slideIndex
+                  ? 'w-8 bg-[#6366F1]'
+                  : idx < slideIndex
+                    ? 'w-4 bg-[#10B981]/80'
+                    : 'w-4 bg-[#27272A]',
+              ]}
+            />
+          ))
+        }
+      </div>
+    </div>
+
+    <!-- Variant-specific crisp UI schematic graphic -->
+    <div class="hidden sm:col-span-5 sm:flex sm:justify-end">
+      {
+        variant === 'pwa' && (
+          <div class="w-full max-w-[240px] rounded-xl border border-[#27272A] bg-[#111114]/95 p-3 shadow-lg">
+            <div class="flex items-center justify-between border-b border-[#27272A] pb-2">
+              <span class="font-mono text-[9px] text-[#A1A1AA]">ATTRIBUTION</span>
+              <span class="font-mono text-[9px] font-semibold text-[#34D399]">94.2% MATCH</span>
+            </div>
+            <div class="mt-2.5 space-y-2">
+              <div class="flex items-center justify-between rounded bg-[#09090B] px-2.5 py-1.5">
+                <span class="font-mono text-[9px] text-[#F8FAFC]">Meta CAPI</span>
+                <span class="h-1.5 w-12 rounded-full bg-[#6366F1]" />
+              </div>
+              <div class="flex items-center justify-between rounded bg-[#09090B] px-2.5 py-1.5">
+                <span class="font-mono text-[9px] text-[#F8FAFC]">Google OCI</span>
+                <span class="h-1.5 w-16 rounded-full bg-[#10B981]" />
+              </div>
+            </div>
+          </div>
+        )
+      }
+
+      {
+        variant === 'corner' && (
+          <svg viewBox="0 0 180 120" class="h-28 w-44" fill="none">
+            <ellipse cx="90" cy="102" rx="54" ry="9" stroke="#6366F1" stroke-opacity="0.45" stroke-width="1.2" />
+            <polygon
+              points="90,12 136,38 136,80 90,100 44,80 44,38"
+              fill="#1E1B4B"
+              fill-opacity="0.55"
+              stroke="#818CF8"
+              stroke-width="1.6"
+            />
+            <polygon points="90,26 118,59 90,88 62,59" stroke="#10B981" stroke-width="1.4" />
+            <line x1="90" y1="12" x2="90" y2="100" stroke="#818CF8" stroke-opacity="0.35" stroke-width="1" />
+            <circle cx="90" cy="12" r="3" fill="#818CF8" />
+            <circle cx="136" cy="80" r="3" fill="#10B981" />
+          </svg>
+        )
+      }
+
+      {
+        variant === 'uk-web' && (
+          <div class="w-full max-w-[240px] rounded-xl border border-[#27272A] bg-[#111114]/95 p-3 shadow-lg">
+            <div class="flex items-center justify-between">
+              <span class="font-mono text-[9px] text-[#818CF8]">AI SCOPING</span>
+              <span class="rounded bg-[#10B981]/15 px-1.5 py-0.5 font-mono text-[9px] font-semibold text-[#34D399]">
+                CWV 96
+              </span>
+            </div>
+            <div class="mt-2.5 rounded-lg border border-[#27272A] bg-[#09090B] p-2.5">
+              <div class="font-mono text-[9px] text-[#F8FAFC]">Start Project Brief →</div>
+              <div class="mt-2 h-1.5 w-full overflow-hidden rounded-full bg-[#27272A]">
+                <div class="h-full w-4/5 rounded-full bg-[#6366F1]" />
+              </div>
+            </div>
+          </div>
+        )
+      }
+
+      {
+        variant === 'elevate' && (
+          <div class="grid w-full max-w-[240px] grid-cols-3 gap-1.5 rounded-xl border border-[#27272A] bg-[#111114]/95 p-2.5 shadow-lg">
+            <div class="space-y-1.5 rounded border border-[#27272A] bg-[#09090B] p-1.5">
+              <div class="h-1 w-8 rounded bg-[#71717A]" />
+              <div class="h-4 rounded border border-[#27272A] bg-[#111114]" />
+              <div class="h-4 rounded border border-[#27272A] bg-[#111114]" />
+            </div>
+            <div class="space-y-1.5 rounded border border-[#6366F1]/45 bg-[#09090B] p-1.5">
+              <div class="h-1 w-8 rounded bg-[#818CF8]" />
+              <div class="h-5 rounded border border-[#6366F1]/40 bg-[#1E1B4B]/40" />
+            </div>
+            <div class="space-y-1.5 rounded border border-[#10B981]/40 bg-[#09090B] p-1.5">
+              <div class="h-1 w-8 rounded bg-[#10B981]" />
+              <div class="h-5 rounded border border-[#10B981]/35 bg-[#10B981]/15" />
+            </div>
+          </div>
+        )
+      }
+    </div>
+  </div>
+
+  <!-- Bottom subtle telemetry -->
+  <div class="relative z-10 hidden items-center justify-between border-t border-[#27272A]/80 pt-2.5 font-mono text-[9.5px] text-[#A1A1AA] sm:flex">
+    <span>16:9 RESPONSIVE VIEWPORT</span>
+    <span class="text-[#34D399]">READY FOR SCREENSHOT</span>
+  </div>
+</div>

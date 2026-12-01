@@ -1,0 +1,393 @@
+---
+import type { ProjectCaseStudy } from '../data/projects';
+import ProjectPreviewFallback from './ProjectPreviewFallback.astro';
+
+interface Props {
+  project: ProjectCaseStudy;
+}
+
+const { project } = Astro.props;
+const totalSlides = project.slides.length;
+const paddedTotal = String(totalSlides).padStart(2, '0');
+const viewportAspectClass = project.viewportAspect ?? 'aspect-video';
+const firstCaption = project.slides[0]?.caption ?? '';
+---
+
+<div
+  data-project-carousel
+  data-total={totalSlides}
+  tabindex="0"
+  aria-roledescription="carousel"
+  aria-label={`${project.title} screenshots`}
+  class="relative mt-7 w-full rounded-2xl border border-[#262B3D] bg-[#0D0F17] p-3 text-[#F8FAFC] shadow-[0_20px_45px_-15px_rgba(0,0,0,0.55)] focus-visible:outline-2 focus-visible:outline-[#818CF8] sm:p-4"
+>
+  <!-- Top Studio Window Chrome Bar -->
+  <div class="flex flex-wrap items-center justify-between gap-2 border-b border-[#262B3D] pb-2.5">
+    <div class="flex min-w-0 items-center gap-2.5">
+      <span aria-hidden="true" class="hidden shrink-0 items-center gap-1 sm:inline-flex">
+        <span class="h-2 w-2 rounded-full bg-[#3F3F46]"></span>
+        <span class="h-2 w-2 rounded-full bg-[#3F3F46]"></span>
+        <span class="h-2 w-2 rounded-full bg-[#10B981]"></span>
+      </span>
+      <span class="truncate font-mono text-[10.5px] font-semibold tracking-wider text-[#F8FAFC] sm:text-[11px]">
+        {project.frameHeader}
+      </span>
+    </div>
+
+    <div class="flex items-center gap-1.5">
+      <span
+        data-carousel-counter
+        class="inline-flex min-h-[32px] items-center rounded-md border border-[#818CF8]/40 bg-[#6366F1]/20 px-2.5 font-mono text-[11px] font-semibold text-[#A5B4FC]"
+      >
+        01 / {paddedTotal}
+      </span>
+
+      <button
+        type="button"
+        data-carousel-prev
+        aria-label={`Previous slide for ${project.title}`}
+        class="inline-flex h-11 w-11 cursor-pointer items-center justify-center rounded-lg border border-[#262B3D] bg-[#12141D] text-sm font-medium text-[#F8FAFC] transition-colors hover:border-[#818CF8]/60 hover:text-white active:scale-[0.96]"
+      >
+        ←
+      </button>
+
+      <button
+        type="button"
+        data-carousel-next
+        aria-label={`Next slide for ${project.title}`}
+        class="inline-flex h-11 w-11 cursor-pointer items-center justify-center rounded-lg border border-[#262B3D] bg-[#12141D] text-sm font-medium text-[#F8FAFC] transition-colors hover:border-[#818CF8]/60 hover:text-white active:scale-[0.96]"
+      >
+        →
+      </button>
+    </div>
+  </div>
+
+  <!-- Inner Stage Viewport Rectangle -->
+  <div
+    data-carousel-viewport
+    class:list={[
+      'relative my-3 w-full overflow-hidden rounded-xl border border-white/10 bg-[#09090B] touch-pan-y',
+      viewportAspectClass,
+    ]}
+  >
+    <div
+      data-carousel-track
+      class="flex h-full w-full transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] will-change-transform"
+    >
+      {
+        project.slides.map((slide, index) => {
+          const slideKind = slide.type ?? 'image';
+          return (
+            <div
+              data-carousel-slide
+              data-slide-index={index}
+              data-caption={slide.caption}
+              class="relative h-full w-full shrink-0"
+            >
+              <ProjectPreviewFallback
+                variant={project.previewVariant}
+                slideIndex={index}
+                badge={slide.badge}
+                focusTitle={slide.focusTitle}
+                focusSub={slide.focusSub}
+              />
+
+              {slideKind === 'video' && slide.video && (
+                <video
+                  src={slide.video}
+                  poster={slide.image}
+                  autoplay
+                  loop
+                  muted
+                  playsinline
+                  preload="metadata"
+                  aria-label={slide.caption}
+                  data-project-video
+                  class="absolute inset-0 z-20 h-full w-full bg-[#09090B] object-contain"
+                />
+              )}
+
+              {slideKind === 'crossfade' && slide.swapImage && (
+                <div
+                  data-crossfade-container
+                  data-crossfade-active="0"
+                  title="Hover or tap to toggle flavor lighting"
+                  class="absolute inset-0 z-20 h-full w-full cursor-pointer bg-[#09090B]"
+                >
+                  <img
+                    src={slide.image}
+                    alt={`${slide.caption} — Blue Raspberry`}
+                    width="1023"
+                    height="460"
+                    decoding="async"
+                    data-project-img
+                    class="absolute inset-0 h-full w-full object-contain opacity-0 transition-opacity duration-300"
+                  />
+                  <img
+                    src={slide.swapImage}
+                    alt={`${slide.caption} — Watermelon & Mint`}
+                    width="1023"
+                    height="460"
+                    decoding="async"
+                    data-crossfade-swap
+                    class="absolute inset-0 h-full w-full object-contain opacity-0 transition-opacity duration-700 ease-in-out"
+                  />
+                  <span
+                    data-crossfade-pill
+                    class="pointer-events-none absolute right-3 bottom-3 z-30 inline-flex items-center gap-1.5 rounded-md border border-[#27272A] bg-[#09090B]/85 px-2.5 py-1 font-mono text-[10px] font-medium text-[#E4E4E7] backdrop-blur-sm"
+                  >
+                    <span data-crossfade-dot class="h-1.5 w-1.5 rounded-full bg-[#38BDF8] transition-colors duration-500"></span>
+                    <span data-crossfade-label>BLUE RASPBERRY</span>
+                  </span>
+                </div>
+              )}
+
+              {slideKind === 'image' && (
+                <img
+                  src={slide.image}
+                  alt={slide.alt ?? slide.caption}
+                  width="1600"
+                  height="900"
+                  decoding="async"
+                  data-project-img
+                  class:list={[
+                    'absolute inset-0 z-20 h-full w-full bg-[#09090B] opacity-0 transition-opacity duration-300',
+                    slide.imageFit === 'cover-top' ? 'object-cover object-top' : 'object-contain',
+                  ]}
+                />
+              )}
+            </div>
+          );
+        })
+      }
+    </div>
+  </div>
+
+  <!-- Bottom Caption & Slide Switcher Bar -->
+  <div class="flex flex-col gap-3 pt-1 sm:flex-row sm:items-center sm:justify-between sm:gap-4">
+    <p
+      aria-live="polite"
+      class="min-w-0 text-xs leading-relaxed text-[#CBD5E1] sm:text-sm"
+    >
+      <span data-carousel-caption-index class="mr-2 font-mono text-xs font-semibold text-[#818CF8]">
+        01 —
+      </span>
+      <span data-carousel-caption>{firstCaption}</span>
+    </p>
+
+    <div class="flex shrink-0 items-center gap-1">
+      {
+        project.slides.map((_, index) => (
+          <button
+            type="button"
+            data-carousel-dot={index}
+            aria-label={`Go to slide ${index + 1} of ${totalSlides}`}
+            aria-current={index === 0 ? 'true' : 'false'}
+            class="group inline-flex min-h-[44px] min-w-[44px] cursor-pointer items-center justify-center rounded-lg px-1.5"
+          >
+            <span
+              data-dot-pill
+              class:list={[
+                'block h-1.5 rounded-full transition-all duration-300',
+                index === 0
+                  ? 'w-7 bg-[#6366F1]'
+                  : 'w-3 bg-[#262B3D] group-hover:bg-[#64748B]',
+              ]}
+            />
+          </button>
+        ))
+      }
+    </div>
+  </div>
+</div>
+
+<script>
+  const carousels = document.querySelectorAll<HTMLElement>('[data-project-carousel]');
+
+  carousels.forEach((root) => {
+    if (root.dataset.initialized === 'true') return;
+    root.dataset.initialized = 'true';
+
+    const track = root.querySelector<HTMLElement>('[data-carousel-track]');
+    const viewport = root.querySelector<HTMLElement>('[data-carousel-viewport]');
+    const slides = root.querySelectorAll<HTMLElement>('[data-carousel-slide]');
+    const prevBtn = root.querySelector<HTMLButtonElement>('[data-carousel-prev]');
+    const nextBtn = root.querySelector<HTMLButtonElement>('[data-carousel-next]');
+    const dots = root.querySelectorAll<HTMLButtonElement>('[data-carousel-dot]');
+    const counterEl = root.querySelector<HTMLElement>('[data-carousel-counter]');
+    const captionEl = root.querySelector<HTMLElement>('[data-carousel-caption]');
+    const captionIndexEl = root.querySelector<HTMLElement>('[data-carousel-caption-index]');
+
+    const total = slides.length;
+    if (!track || total === 0) return;
+
+    const paddedTotal = String(total).padStart(2, '0');
+    let activeIndex = 0;
+
+    // Manage video playback cleanly based on active slide + viewport visibility
+    const syncVideos = () => {
+      slides.forEach((slide, idx) => {
+        const video = slide.querySelector<HTMLVideoElement>('[data-project-video]');
+        if (!video) return;
+        const pausedByUser = document.documentElement.dataset.motionPaused === 'true';
+        if (idx === activeIndex && !pausedByUser) {
+          video.play().catch(() => {});
+        } else {
+          video.pause();
+        }
+      });
+    };
+
+    const goToSlide = (nextIndex: number) => {
+      activeIndex = ((nextIndex % total) + total) % total;
+      track.style.transform = `translate3d(-${activeIndex * 100}%, 0, 0)`;
+
+      const humanIndex = String(activeIndex + 1).padStart(2, '0');
+      if (counterEl) counterEl.textContent = `${humanIndex} / ${paddedTotal}`;
+      if (captionIndexEl) captionIndexEl.textContent = `${humanIndex} —`;
+
+      const activeCaption = slides[activeIndex]?.dataset.caption || '';
+      if (captionEl) captionEl.textContent = activeCaption;
+
+      dots.forEach((dot, idx) => {
+        const isCurrent = idx === activeIndex;
+        dot.setAttribute('aria-current', String(isCurrent));
+        const pill = dot.querySelector<HTMLElement>('[data-dot-pill]');
+        if (pill) {
+          pill.classList.toggle('w-7', isCurrent);
+          pill.classList.toggle('bg-[#6366F1]', isCurrent);
+          pill.classList.toggle('w-3', !isCurrent);
+          pill.classList.toggle('bg-[#262B3D]', !isCurrent);
+        }
+      });
+
+      syncVideos();
+    };
+
+    prevBtn?.addEventListener('click', () => goToSlide(activeIndex - 1));
+    nextBtn?.addEventListener('click', () => goToSlide(activeIndex + 1));
+
+    dots.forEach((dot) => {
+      dot.addEventListener('click', () => {
+        const idx = Number(dot.dataset.carouselDot ?? 0);
+        goToSlide(idx);
+      });
+    });
+
+    root.addEventListener('keydown', (event) => {
+      if (event.key === 'ArrowLeft') {
+        event.preventDefault();
+        goToSlide(activeIndex - 1);
+      } else if (event.key === 'ArrowRight') {
+        event.preventDefault();
+        goToSlide(activeIndex + 1);
+      }
+    });
+
+    // Dual-image crossfade slide controller (2.5s auto-swap + immediate hover/tap toggle)
+    const crossfadeContainers = root.querySelectorAll<HTMLElement>('[data-crossfade-container]');
+    crossfadeContainers.forEach((container) => {
+      const swapImg = container.querySelector<HTMLImageElement>('[data-crossfade-swap]');
+      const labelEl = container.querySelector<HTMLElement>('[data-crossfade-label]');
+      const dotEl = container.querySelector<HTMLElement>('[data-crossfade-dot]');
+      if (!swapImg) return;
+
+      let showSecond = false;
+      let isHovering = false;
+      let isVisible = true;
+
+      const applyState = (second: boolean) => {
+        showSecond = second;
+        container.dataset.crossfadeActive = second ? '1' : '0';
+        swapImg.classList.toggle('opacity-100', second);
+        swapImg.classList.toggle('opacity-0', !second);
+        if (labelEl) labelEl.textContent = second ? 'WATERMELON & MINT' : 'BLUE RASPBERRY';
+        if (dotEl) {
+          dotEl.classList.toggle('bg-[#10B981]', second);
+          dotEl.classList.toggle('bg-[#38BDF8]', !second);
+        }
+      };
+
+      const intervalId = window.setInterval(() => {
+        const pausedByUser = document.documentElement.dataset.motionPaused === 'true';
+        if (!isHovering && isVisible && !pausedByUser) {
+          applyState(!showSecond);
+        }
+      }, 2500);
+
+      container.addEventListener('pointerenter', (e) => {
+        if (e.pointerType === 'mouse') {
+          isHovering = true;
+          applyState(true);
+        }
+      });
+
+      container.addEventListener('pointerleave', (e) => {
+        if (e.pointerType === 'mouse') {
+          isHovering = false;
+          applyState(false);
+        }
+      });
+
+      container.addEventListener('click', () => {
+        applyState(!showSecond);
+      });
+
+      const visObserver = new IntersectionObserver(
+        (entries) => {
+          isVisible = entries[0]?.isIntersecting ?? true;
+        },
+        { threshold: 0.1 }
+      );
+      visObserver.observe(container);
+
+      window.addEventListener('pagehide', () => window.clearInterval(intervalId), { once: true });
+    });
+
+    // Touch / pointer horizontal swipe support
+    if (viewport) {
+      let startX = 0;
+      let startY = 0;
+      let tracking = false;
+
+      viewport.addEventListener(
+        'pointerdown',
+        (event) => {
+          startX = event.clientX;
+          startY = event.clientY;
+          tracking = true;
+        },
+        { passive: true }
+      );
+
+      viewport.addEventListener(
+        'pointerup',
+        (event) => {
+          if (!tracking) return;
+          tracking = false;
+          const dx = event.clientX - startX;
+          const dy = event.clientY - startY;
+          if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) {
+            goToSlide(dx < 0 ? activeIndex + 1 : activeIndex - 1);
+          }
+        },
+        { passive: true }
+      );
+    }
+
+    // Pause video when scrolled offscreen or motion paused
+    const carouselObserver = new IntersectionObserver(
+      (entries) => {
+        const visible = entries[0]?.isIntersecting ?? true;
+        if (!visible) {
+          slides.forEach((s) => s.querySelector<HTMLVideoElement>('[data-project-video]')?.pause());
+        } else {
+          syncVideos();
+        }
+      },
+      { threshold: 0.1 }
+    );
+    carouselObserver.observe(root);
+    window.addEventListener('ff:motion-toggle', syncVideos);
+  });
+</script>

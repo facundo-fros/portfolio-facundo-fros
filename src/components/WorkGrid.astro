@@ -1,0 +1,290 @@
+---
+import { productionIndex, projects } from '../data/projects';
+import ProjectCarousel from './ProjectCarousel.astro';
+---
+
+<section
+  id="work"
+  aria-labelledby="work-heading"
+  class="border-b border-[#262B3D] bg-[#12141D] py-20 text-[#F8FAFC] sm:py-28"
+>
+  <div data-reveal-group class="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
+    <!-- Section Header -->
+    <div data-reveal-item class="mb-10 max-w-2xl sm:mb-14">
+      <p class="font-mono text-xs font-semibold uppercase tracking-widest text-[#818CF8]">
+        Selected Work
+      </p>
+      <h2
+        id="work-heading"
+        class="mt-2.5 text-2xl font-bold tracking-tight text-[#F8FAFC] sm:text-4xl"
+      >
+        Production systems built for conversion, speed, and product clarity.
+      </h2>
+    </div>
+
+    <!-- Single-Column Case Study Rows (1 Row per Project) -->
+    <div class="space-y-10 sm:space-y-12">
+      {
+        projects.map((project) => (
+          <article
+            data-bento-card
+            data-reveal-item
+            class="bento-work-card flex min-w-0 flex-col overflow-hidden rounded-3xl p-5 sm:p-8 lg:p-10"
+          >
+            <!-- Top Row: Category Badge + Tech Tags + External Links -->
+            <div class="relative z-20 flex flex-wrap items-center justify-between gap-3">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="inline-flex items-center rounded-md border border-[#818CF8]/35 bg-[#6366F1]/15 px-2.5 py-1 font-mono text-[11px] font-semibold text-[#A5B4FC]">
+                  {project.category}
+                </span>
+
+                {project.tags.map((tag) => {
+                  const isMetricBadge = tag.includes('>90');
+                  return (
+                    <span
+                      class:list={[
+                        'inline-flex items-center rounded-md border px-2.5 py-1 font-mono text-[11px] font-medium',
+                        isMetricBadge
+                          ? 'border-[#10B981]/35 bg-[#10B981]/12 font-semibold text-[#10B981]'
+                          : 'border-[#262B3D] bg-[#12141D] text-[#94A3B8]',
+                      ]}
+                    >
+                      {tag}
+                    </span>
+                  );
+                })}
+              </div>
+
+              {project.links.length > 0 && (
+                <div class="flex flex-wrap items-center gap-2">
+                  {project.links.map((link) => (
+                    <a
+                      href={link.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="inline-flex min-h-[44px] items-center justify-center rounded-lg border border-[#818CF8]/40 bg-[#6366F1]/15 px-4 py-2 font-mono text-xs font-semibold text-[#C7D2FE] transition-all hover:border-[#818CF8] hover:bg-[#4F46E5] hover:text-white active:scale-[0.98]"
+                    >
+                      {link.label}
+                    </a>
+                  ))}
+                </div>
+              )}
+            </div>
+
+            <!-- Title -->
+            <h3 class="relative z-20 mt-5 text-2xl font-bold tracking-tight text-[#F8FAFC] sm:text-[1.75rem]">
+              {project.title}
+            </h3>
+
+            <!-- Description -->
+            <p class="relative z-20 mt-3 max-w-3xl text-sm leading-relaxed text-[#94A3B8] sm:text-base">
+              {project.description}
+            </p>
+
+            <!-- Studio-Frame Carousel with Short-Sentence Captions -->
+            <div class="relative z-20">
+              <ProjectCarousel project={project} />
+            </div>
+          </article>
+        ))
+      }
+    </div>
+
+    <!-- Selected Production Index Directory -->
+    <div
+      data-reveal-group
+      class="mt-20 border-t border-[#262B3D] pt-16 sm:mt-24 sm:pt-20"
+    >
+      <div data-reveal-item class="max-w-2xl">
+        <p class="font-mono text-xs font-semibold uppercase tracking-widest text-[#818CF8]">
+          Production Directory
+        </p>
+        <h3 class="mt-2.5 text-xl font-bold tracking-tight text-[#F8FAFC] sm:text-2xl">
+          Selected Production Index
+        </h3>
+        <p class="mt-2 text-sm leading-relaxed text-[#94A3B8] sm:text-base">
+          Additional live commercial builds across the UK &amp; Spain — 30+ further agency
+          deployments remain private under white-label NDAs.
+        </p>
+      </div>
+
+      <div
+        data-reveal-item
+        data-production-index
+        class="mt-8 overflow-hidden rounded-2xl border border-[#262B3D] bg-[#0E1018]/80 divide-y divide-[#262B3D]"
+      >
+        <!-- Subtle Column Header (Desktop) -->
+        <div
+          aria-hidden="true"
+          class="hidden bg-[#181B26]/60 px-6 py-3 font-mono text-[11px] font-medium uppercase tracking-wider text-[#94A3B8] sm:grid sm:grid-cols-[minmax(0,1.1fr)_minmax(0,1.7fr)_72px_36px] sm:items-center sm:gap-6"
+        >
+          <span>Project</span>
+          <span>Scope &amp; Sector</span>
+          <span class="text-center">Market</span>
+          <span class="text-right">Live</span>
+        </div>
+
+        {
+          productionIndex.map((item) => (
+            <a
+              href={item.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              data-index-row={item.id}
+              class="group flex min-h-[60px] flex-col justify-center gap-1.5 px-4 py-4 transition-colors duration-200 hover:bg-[#181B26] focus-visible:bg-[#181B26] sm:grid sm:grid-cols-[minmax(0,1.1fr)_minmax(0,1.7fr)_72px_36px] sm:items-center sm:gap-6 sm:px-6 sm:py-4"
+            >
+              <div class="flex items-center justify-between gap-3">
+                <span class="text-sm font-semibold tracking-tight text-[#F8FAFC] transition-colors group-hover:text-white sm:text-base">
+                  {item.name}
+                </span>
+                <div class="flex items-center gap-2 sm:hidden">
+                  <span class="inline-flex items-center rounded-md border border-[#262B3D] bg-[#09090B] px-2 py-0.5 font-mono text-[11px] font-medium text-[#94A3B8]">
+                    {item.market}
+                  </span>
+                  <span
+                    aria-hidden="true"
+                    class="font-mono text-sm text-[#94A3B8] transition-all duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[#818CF8]"
+                  >
+                    ↗
+                  </span>
+                </div>
+              </div>
+
+              <span class="text-xs leading-relaxed text-[#94A3B8] sm:text-sm">
+                {item.scope}
+              </span>
+
+              <div class="hidden justify-center sm:flex">
+                <span class="inline-flex items-center rounded-md border border-[#262B3D] bg-[#09090B] px-2.5 py-1 font-mono text-[11px] font-medium text-[#94A3B8] transition-colors group-hover:border-[#818CF8]/40 group-hover:text-[#C7D2FE]">
+                  {item.market}
+                </span>
+              </div>
+
+              <div class="hidden justify-end sm:flex">
+                <span
+                  aria-hidden="true"
+                  class="inline-block font-mono text-sm text-[#94A3B8] transition-all duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[#818CF8]"
+                >
+                  ↗
+                </span>
+              </div>
+            </a>
+          ))
+        }
+      </div>
+    </div>
+  </div>
+
+  <!-- Desktop Floating 16:9 Preview Card (pointer-fine only) -->
+  <div
+    id="production-index-preview"
+    aria-hidden="true"
+    class="pointer-events-none fixed top-0 left-0 z-50 hidden h-[180px] w-[320px] overflow-hidden rounded-xl border border-[#262B3D] bg-[#09090B] opacity-0 shadow-2xl ring-1 ring-inset ring-white/10 transition-opacity duration-200 will-change-transform [@media(hover:hover)_and_(pointer:fine)]:block"
+  >
+    {
+      productionIndex.map((item) => (
+        <img
+          src={item.preview}
+          alt=""
+          width="320"
+          height="180"
+          loading="lazy"
+          decoding="async"
+          data-index-preview-img={item.id}
+          class="absolute inset-0 h-full w-full object-cover object-top opacity-0 transition-opacity duration-200"
+        />
+      ))
+    }
+  </div>
+</section>
+
+<script>
+  import gsap from 'gsap';
+
+  const projectImages = document.querySelectorAll<HTMLImageElement>('[data-project-img]');
+  projectImages.forEach((img) => {
+    const show = () => {
+      if (img.naturalWidth > 0) {
+        img.classList.remove('opacity-0', 'hidden');
+        img.classList.add('opacity-100');
+      }
+    };
+    const hide = () => {
+      img.classList.add('hidden');
+    };
+
+    if (img.complete) {
+      if (img.naturalWidth > 0) {
+        show();
+      } else {
+        hide();
+      }
+    } else {
+      img.addEventListener('load', show, { once: true });
+      img.addEventListener('error', hide, { once: true });
+    }
+  });
+
+  // Floating 320x180 preview tracker for desktop pointer-fine devices
+  const canHoverFine = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+  const indexRoot = document.querySelector<HTMLElement>('[data-production-index]');
+  const previewCard = document.getElementById('production-index-preview');
+
+  if (canHoverFine && indexRoot && previewCard) {
+    const rows = indexRoot.querySelectorAll<HTMLAnchorElement>('[data-index-row]');
+    const previewImgs = previewCard.querySelectorAll<HTMLImageElement>('[data-index-preview-img]');
+
+    const xTo = gsap.quickTo(previewCard, 'x', { duration: 0.28, ease: 'power3.out' });
+    const yTo = gsap.quickTo(previewCard, 'y', { duration: 0.28, ease: 'power3.out' });
+
+    const CARD_W = 320;
+    const CARD_H = 180;
+    const OFFSET_X = 22;
+    const OFFSET_Y = -90;
+    const MARGIN = 16;
+
+    const getClampedPosition = (clientX: number, clientY: number) => {
+      const maxX = Math.max(MARGIN, window.innerWidth - CARD_W - MARGIN);
+      const maxY = Math.max(MARGIN, window.innerHeight - CARD_H - MARGIN);
+      const x = Math.min(maxX, Math.max(MARGIN, clientX + OFFSET_X));
+      const y = Math.min(maxY, Math.max(MARGIN, clientY + OFFSET_Y));
+      return { x, y };
+    };
+
+    const showPreviewForId = (id: string) => {
+      previewImgs.forEach((img) => {
+        const match = img.dataset.indexPreviewImg === id;
+        img.classList.toggle('opacity-100', match);
+        img.classList.toggle('opacity-0', !match);
+      });
+      previewCard.classList.remove('opacity-0');
+      previewCard.classList.add('opacity-100');
+    };
+
+    const hidePreview = () => {
+      previewCard.classList.remove('opacity-100');
+      previewCard.classList.add('opacity-0');
+    };
+
+    rows.forEach((row) => {
+      row.addEventListener('pointerenter', (event) => {
+        if (event.pointerType === 'touch') return;
+        const id = row.dataset.indexRow;
+        if (!id) return;
+        const { x, y } = getClampedPosition(event.clientX, event.clientY);
+        gsap.set(previewCard, { x, y });
+        showPreviewForId(id);
+      });
+
+      row.addEventListener('pointermove', (event) => {
+        if (event.pointerType === 'touch') return;
+        const { x, y } = getClampedPosition(event.clientX, event.clientY);
+        xTo(x);
+        yTo(y);
+      });
+    });
+
+    indexRoot.addEventListener('pointerleave', hidePreview);
+    window.addEventListener('scroll', hidePreview, { passive: true });
+  }
+</script>
